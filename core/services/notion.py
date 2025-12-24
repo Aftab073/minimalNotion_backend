@@ -1,3 +1,62 @@
+# import uuid
+# import random
+# from datetime import datetime, timedelta
+
+# class NotionService:
+    
+    
+#     def fetch_database_pages(self):
+#         """
+#         Returns hardcoded, realistic Notion-like data structures.
+#         """
+#         # Simulating 5 mock tasks
+#         mock_data = []
+#         statuses = ["Not Started", "In Progress", "Done"]
+        
+#         for i in range(1, 6):
+#             mock_data.append({
+#                 "id": str(uuid.uuid4()),  # Notion uses UUIDs
+#                 "created_time": datetime.now().isoformat(),
+#                 "properties": {
+#                     "Name": {
+#                         "title": [
+#                             {"text": {"content": f"Mock Task #{i}: Important Feature"}}
+#                         ]
+#                     },
+#                     "Status": {
+#                         "select": {
+#                             "name": random.choice(statuses),
+#                             "color": "blue"
+#                         }
+#                     },
+#                     "Due Date": {
+#                         "date": {
+#                             "start": (datetime.now() + timedelta(days=i)).strftime("%Y-%m-%d")
+#                         }
+#                     }
+#                 }
+#             })
+            
+#         return mock_data
+
+#     def extract_title(self, properties):
+#         """
+#         Helper to extract a plain text title from Notion's complex schema.
+#         (Logic remains identical to real API implementation)
+#         """
+#         try:
+#             # We check for "Name" or "Title" keys
+#             title_prop = properties.get("Name") or properties.get("Title")
+#             if not title_prop:
+#                 return "Untitled"
+                
+#             return title_prop["title"][0]["text"]["content"]
+#         except (KeyError, IndexError, TypeError):
+#             return "Untitled"
+        
+        
+        
+        
 import requests
 from django.conf import settings
 

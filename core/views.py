@@ -21,15 +21,18 @@ class SyncNotionView(APIView):
             for page in pages:
                 notion_id = page['id']
                 properties = page.get('properties', {})
+                
+                # Safer Title Extraction
                 title = service.extract_title(properties)
                 
-                # Update cache, create if missing
+                # CLEANER: We store the ENTIRE properties object.
+                # The frontend handles the safe accessing (?.), so we don't need to parse everything here.
+                
                 NotionPage.objects.update_or_create(
                     notion_id=notion_id,
                     defaults={
                         'title': title,
-                        'notion_data': properties
-                        # internal_status/notes are NOT touched here
+                        'notion_data': properties  # Just save the raw JSON!
                     }
                 )
                 synced_count += 1
@@ -39,6 +42,8 @@ class SyncNotionView(APIView):
                 status=status.HTTP_200_OK
             )
         except Exception as e:
+            # Print the error to the terminal so we can see it!
+            print(f"SYNC ERROR: {str(e)}") 
             return Response(
                 {"error": str(e)}, 
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR
